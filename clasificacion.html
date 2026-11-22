@@ -3,6 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- METADATOS PARA VISTA PREVIA EN WHATSAPP -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Liga Premodern Elche - Clasificación">
+    <meta property="og:description" content="Consulta la clasificación general, resultados por jornada y estadísticas de jugadores.">
+    <meta property="og:image" content="https://javier-vicente-mora.github.io/liga-elche/img/logo.png">
+    <meta property="og:url" content="https://javier-vicente-mora.github.io/liga-elche/clasificacion.html">
+
     <title>Liga Premodern Elche - Clasificación</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="icon" type="image/png" href="img/logo.png?v=1">
@@ -44,10 +52,26 @@
     </header>
 
     <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
-        <h2 class="text-3xl font-bold text-amber-400 mb-6">Clasificación de la Liga</h2>
+        <!-- CABECERA CON SELECTOR DE TEMPORADA -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-3xl font-bold text-amber-400">Clasificación de la Liga</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Los <span class="text-amber-300 font-semibold">16 primeros</span> tras 10 jornadas disputarán el Torneo Final.</p>
+            </div>
+
+            <!-- Selector de Temporada Anual -->
+            <div class="flex items-center space-x-2">
+                <label for="selector-temporada" class="text-xs uppercase font-bold text-slate-400 tracking-wider">Temporada:</label>
+                <select id="selector-temporada" onchange="cambiarTemporada(this.value)" class="bg-slate-900 border border-amber-500/40 text-amber-300 text-sm font-bold rounded-lg px-3 py-2 focus:outline-none focus:border-amber-400 cursor-pointer shadow-md">
+                    <option value="clasificacion.html" selected>2027 (Actual)</option>
+                    <!-- Cuando empiece 2028, guarda este archivo como clasificacion-2027.html y descomenta abajo: -->
+                    <!-- <option value="clasificacion-2027.html">2027 (Finalizada)</option> -->
+                </select>
+            </div>
+        </div>
 
         <!-- PESTAÑAS DE NAVEGACIÓN -->
-        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4">
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4 items-center">
             <button onclick="verTabla('general')" id="tab-general" class="btn-tab px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-950 transition">General</button>
             <button onclick="verTabla('torneo1')" id="tab-torneo1" class="btn-tab px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800">J1</button>
             <button onclick="verTabla('torneo2')" id="tab-torneo2" class="btn-tab px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800">J2</button>
@@ -59,14 +83,26 @@
             <button onclick="verTabla('torneo8')" id="tab-torneo8" class="btn-tab px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800">J8</button>
             <button onclick="verTabla('torneo9')" id="tab-torneo9" class="btn-tab px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800">J9</button>
             <button onclick="verTabla('torneo10')" id="tab-torneo10" class="btn-tab px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800">J10</button>
+            
+            <!-- PESTAÑA ESPECIAL TOP 16 -->
+            <button onclick="verTabla('final16')" id="tab-final16" class="btn-tab ml-auto px-4 py-2 rounded-lg text-sm font-bold bg-slate-900 text-amber-400 hover:bg-amber-500/20 transition border border-amber-500/50 shadow-sm">
+                <i class="fa-solid fa-crown mr-1.5"></i>Final Top 16
+            </button>
         </div>
 
         <!-- TABLA GENERAL -->
         <div id="tabla-general" class="tabla-content bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-2xl overflow-x-auto">
-            <div class="bg-slate-950/60 p-4 border-b border-slate-800 flex justify-between items-center min-w-[800px]">
-                <h3 class="text-amber-400 font-bold text-lg"><i class="fa-solid fa-chart-line mr-2"></i>Clasificación General <span class="text-xs text-slate-400 font-normal ml-2">(Haz clic en un jugador para ver sus estadísticas)</span></h3>
+            <div class="bg-slate-950/60 p-4 border-b border-slate-800 flex justify-between items-center min-w-[820px]">
+                <h3 class="text-amber-400 font-bold text-lg">
+                    <i class="fa-solid fa-chart-line mr-2"></i>Clasificación General 
+                    <span class="text-xs text-slate-400 font-normal ml-2">(Haz clic en un jugador para ver sus estadísticas)</span>
+                </h3>
+                <div class="flex items-center space-x-2 text-xs">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="text-slate-300 font-medium">Zona Clasificación Top 16</span>
+                </div>
             </div>
-            <table class="w-full text-left border-collapse min-w-[800px]">
+            <table class="w-full text-left border-collapse min-w-[820px]">
                 <thead>
                     <tr class="bg-slate-950/90 text-amber-400 text-xs uppercase border-b border-slate-800">
                         <th class="p-3 text-center">Pos</th>
@@ -90,6 +126,28 @@
             </table>
         </div>
 
+        <!-- PESTAÑA TORNEO FINAL TOP 16 (BRACKET) -->
+        <div id="tabla-final16" class="tabla-content hidden bg-slate-900 border border-amber-500/30 rounded-xl overflow-hidden shadow-2xl">
+            <div class="bg-gradient-to-r from-amber-950/40 via-slate-950/80 to-slate-950/80 p-4 sm:p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-amber-400 font-extrabold text-xl flex items-center">
+                        <i class="fa-solid fa-crown mr-2.5"></i>Torneo Final — Top 16 Liga Premodern Elche 2027
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-1">Cruces directos según posición final de la fase regular (#1 vs #16, #2 vs #15...).</p>
+                </div>
+                <span id="badge-estado-final" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30 self-start sm:self-center">
+                    <i class="fa-solid fa-hourglass-half mr-1.5"></i>Proyección en vivo según tabla actual
+                </span>
+            </div>
+
+            <!-- CONTENEDOR DEL BRACKET HORIZONTAL -->
+            <div class="p-4 sm:p-6 overflow-x-auto">
+                <div id="bracket-container" class="min-w-[960px] grid grid-cols-4 gap-6 items-stretch">
+                    <!-- Se renderiza dinámicamente con JS -->
+                </div>
+            </div>
+        </div>
+
         <!-- TABLAS INDIVIDUALES -->
         <!-- Torneo 1 -->
         <div id="tabla-torneo1" class="tabla-content hidden bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-2xl overflow-x-auto">
@@ -100,7 +158,7 @@
             <table class="w-full text-left border-collapse min-w-[540px]">
                 <thead><tr class="bg-slate-950/90 text-amber-400 text-xs uppercase border-b border-slate-800"><th class="p-4 text-center">Pos</th><th class="p-4">Jugador</th><th class="p-4 text-center">Deck</th><th class="p-4 text-center">Puntos</th></tr></thead>
                 <tbody class="divide-y divide-slate-800 text-sm whitespace-nowrap">
-                    <tr><td class="p-4 text-center text-amber-400 font-bold">#1</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/carlos_garrido.png" onerror="this.src='https://ui-avatars.com/api/?name=Carlos+Garrido&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-amber-400 flex-shrink-0" alt="Carlos Garrido"><span>Carlos Garrido</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/elves.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Elves</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">12 pts</td></tr>
+                    <tr><td class="p-4 text-center text-amber-400 font-bold">#1</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/tomas_lillo.png" onerror="this.src='https://ui-avatars.com/api/?name=Tomas+Lillo&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-amber-400 flex-shrink-0" alt="Tomás Lillo"><span>Tomás Lillo</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/zoo.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>RG Zoo</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">12 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#2</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/carlos_berna.png" onerror="this.src='https://ui-avatars.com/api/?name=JCarlos+Berna&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Carlos Berna"><span>Carlos Berna</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/terrageddon.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Terrageddon</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">10 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#3</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/pitu.png" onerror="this.src='https://ui-avatars.com/api/?name=Pitu&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Jose Carlos López"><span>Jose Carlos López</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/gamekeeper.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>BG Gamekeeper</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">9 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#4</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/david_tortosa.png" onerror="this.src='https://ui-avatars.com/api/?name=David+Tortosa&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="David Tortosa"><span>David Tortosa</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/feb.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Full English Breakfast</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">9 pts</td></tr>
@@ -110,7 +168,7 @@
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#8</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/efren.png" onerror="this.src='https://ui-avatars.com/api/?name=Efren&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Efren"><span>Efren</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/survival.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Survival Opposition</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#9</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/borja.png" onerror="this.src='https://ui-avatars.com/api/?name=Borja&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Borja Quiles"><span>Borja Quiles</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/stiflenought.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Stiflenought</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#10</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/javier_vicente.png" onerror="this.src='https://ui-avatars.com/api/?name=Javier+Vicent&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Javier Vicente"><span>Javier Vicente "Icy"</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/therock.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>The Rock</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
-                    <tr><td class="p-4 text-center text-amber-400 font-bold">#11</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/antonio_meseguer.png" onerror="this.src='https://ui-avatars.com/api/?name=Antonio+Meseguer&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Antonio Meseguer"><span>Antonio Meseguer</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/monoblack.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>MonoBlack</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
+                    <tr><td class="p-4 text-center text-amber-400 font-bold">#11</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/antonio_meseguer.png" onerror="this.src='https://ui-avatars.com/api/?name=Antonio+Meseguer&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Antonio Meseguer"><span>Antonio Meseguer</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/monoblack.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Mono Black</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#12</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/perona.png" onerror="this.src='https://ui-avatars.com/api/?name=Luis+Perona&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Luis Perona"><span>Luis Perona</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/solution.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>The Solution</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">3 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#13</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/oscar_gomez.png" onerror="this.src='https://ui-avatars.com/api/?name=Oscar+Gomez&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Oscar Gómez"><span>Oscar Gómez</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/land.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Land Destruction</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">3 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#14</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/patricio.png" onerror="this.src='https://ui-avatars.com/api/?name=Patricio+Bernabeu&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Patricio Bernabeú"><span>Patricio Bernabeú</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/madness.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Madness</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">3 pts</td></tr>
@@ -129,7 +187,7 @@
             <table class="w-full text-left border-collapse min-w-[540px]">
                 <thead><tr class="bg-slate-950/90 text-amber-400 text-xs uppercase border-b border-slate-800"><th class="p-4 text-center">Pos</th><th class="p-4">Jugador</th><th class="p-4 text-center">Deck</th><th class="p-4 text-center">Puntos</th></tr></thead>
                 <tbody class="divide-y divide-slate-800 text-sm whitespace-nowrap">
-                    <tr><td class="p-4 text-center text-amber-400 font-bold">#1</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/tomas_lillo.png" onerror="this.src='https://ui-avatars.com/api/?name=Tomas+Lillo&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-amber-400 flex-shrink-0" alt="Tomás Lillo"><span>Tomás Lillo</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/zoo.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>RG Zoo</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">12 pts</td></tr>
+                    <tr><td class="p-4 text-center text-amber-400 font-bold">#1</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/tomas_mateo.png" onerror="this.src='https://ui-avatars.com/api/?name=Tomas+Mateo&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-amber-400 flex-shrink-0" alt="Tomás Mateo"><span>Tomás Mateo</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/monoblack.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Mono Black</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">12 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#2</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/carlos_berna.png" onerror="this.src='https://ui-avatars.com/api/?name=JCarlos+Berna&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Carlos Berna"><span>Carlos Berna</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/terrageddon.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Terrageddon</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">10 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#3</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/pitu.png" onerror="this.src='https://ui-avatars.com/api/?name=Pitu&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Jose Carlos López"><span>Jose Carlos López</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/enchantress.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Enchantress</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">9 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#4</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/david_tortosa.png" onerror="this.src='https://ui-avatars.com/api/?name=David+Tortosa&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="David Tortosa"><span>David Tortosa</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/feb.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Full English Breakfast</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">9 pts</td></tr>
@@ -139,7 +197,7 @@
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#8</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/efren.png" onerror="this.src='https://ui-avatars.com/api/?name=Efren&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Efren"><span>Efren</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/survival.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Survival Opposition</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#9</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/borja.png" onerror="this.src='https://ui-avatars.com/api/?name=Borja&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Borja Quiles"><span>Borja Quiles</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/stiflenought.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Stiflenought</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#10</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/javier_vicente.png" onerror="this.src='https://ui-avatars.com/api/?name=Javier+Vicent&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Javier Vicente"><span>Javier Vicente "Icy"</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/feb.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Full English Breakfast</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
-                    <tr><td class="p-4 text-center text-amber-400 font-bold">#11</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/antonio_meseguer.png" onerror="this.src='https://ui-avatars.com/api/?name=Antonio+Meseguer&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Antonio Meseguer"><span>Antonio Meseguer</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/monoblack.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>MonoBlack</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
+                    <tr><td class="p-4 text-center text-amber-400 font-bold">#11</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/antonio_meseguer.png" onerror="this.src='https://ui-avatars.com/api/?name=Antonio+Meseguer&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Antonio Meseguer"><span>Antonio Meseguer</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/monoblack.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Mono Black</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">6 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#12</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/perona.png" onerror="this.src='https://ui-avatars.com/api/?name=Luis+Perona&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Luis Perona"><span>Luis Perona</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/solution.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Burn</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">3 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#13</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/oscar_gomez.png" onerror="this.src='https://ui-avatars.com/api/?name=Oscar+Gomez&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Oscar Gómez"><span>Oscar Gómez</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/land.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Land Destruction</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">3 pts</td></tr>
                     <tr><td class="p-4 text-center text-amber-400 font-bold">#14</td><td class="p-4 font-bold jugador-nombre flex items-center space-x-3"><img src="img/jugadores/patricio.png" onerror="this.src='https://ui-avatars.com/api/?name=Patricio+Bernabeu&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border-2 border-slate-700 flex-shrink-0" alt="Patricio Bernabeú"><span>Patricio Bernabeú</span></td><td class="p-4 text-center text-slate-300 jugador-deck"><div class="flex items-center justify-center space-x-2"><img src="img/decks/madness.jpg" onerror="this.onerror=null; this.src='https://placehold.co/80x80/1e293b/d4af37?text=MTG';" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0"><span>Madness</span></div></td><td class="p-4 text-center font-bold text-amber-300 jugador-puntos">3 pts</td></tr>
@@ -210,7 +268,7 @@
                     </div>
                 </div>
 
-                <!-- Historial por Jornada (con scroll horizontal para móvil) -->
+                <!-- Historial por Jornada -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <h4 class="text-lg font-bold text-amber-300 flex items-center">
@@ -238,10 +296,9 @@
         </div>
     </div>
 
-    <!-- MODAL PARA VER FOTO DEL MAZO JUGADO (z-[60] para verse por encima del perfil del jugador) -->
+    <!-- MODAL PARA VER FOTO DEL MAZO JUGADO -->
     <div id="modal-foto-mazo" onclick="cerrarModalFotoMazo()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden z-[60] flex items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="bg-slate-900 border-2 border-amber-500/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all">
-            <!-- Cabecera del Modal -->
             <div class="bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 px-6 py-4 border-b border-slate-800 flex justify-between items-center">
                 <div class="flex items-center space-x-3">
                     <div class="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
@@ -257,15 +314,52 @@
                 </button>
             </div>
             
-            <!-- Contenedor de la Imagen -->
             <div class="p-4 sm:p-6 bg-slate-950/90 flex justify-center items-center">
                 <img id="foto-mazo-img" src="" alt="Foto del mazo jugado" class="max-h-[75vh] w-auto rounded-xl border border-slate-700/80 shadow-2xl object-contain">
             </div>
         </div>
     </div>
 
-    <!-- SCRIPT DE LÓGICA Y CÁLCULO DE CLASIFICACIÓN / WINRATE POR MAZO -->
+    <!-- SCRIPT DE LÓGICA, TOP 16, BRACKET Y TEMPORADAS -->
     <script>
+        // =========================================================================
+        // CONFIGURACIÓN DEL TORNEO FINAL TOP 16 (Rellenar cuando se juegue el Playoff)
+        // =========================================================================
+        const CONFIG_FINAL_TOP16 = {
+            temporada: "2027",
+            finalizada: true,       // Cambiar a false antes de que se juegue el Torneo Final
+            campeonLiga: "Efren",   // Dejar "" antes de jugarse; al poner el nombre exacto recibe corona púrpura
+            
+            // Resultados de los cruces (si se dejan vacíos, se rellenan automáticamente con el Top 16 actual)
+            octavos: [
+                { id: "OF1", seed1: 1,  j1: "", deck1: "Goblins", score1: "2", seed2: 16, j2: "", deck2: "Burn", score2: "1" },
+                { id: "OF2", seed1: 8,  j1: "", deck1: "", score1: "", seed2: 9,  j2: "", deck2: "", score2: "" },
+                { id: "OF3", seed1: 4,  j1: "", deck1: "", score1: "", seed2: 13, j2: "", deck2: "", score2: "" },
+                { id: "OF4", seed1: 5,  j1: "", deck1: "", score1: "", seed2: 12, j2: "", deck2: "", score2: "" },
+                { id: "OF5", seed1: 2,  j1: "", deck1: "", score1: "", seed2: 15, j2: "", deck2: "", score2: "" },
+                { id: "OF6", seed1: 7,  j1: "", deck1: "", score1: "", seed2: 10, j2: "", deck2: "", score2: "" },
+                { id: "OF7", seed1: 3,  j1: "", deck1: "", score1: "", seed2: 14, j2: "", deck2: "", score2: "" },
+                { id: "OF8", seed1: 6,  j1: "", deck1: "", score1: "", seed2: 11, j2: "", deck2: "", score2: "" }
+            ],
+            cuartos: [
+                { id: "CF1", j1: "Ganador OF1", deck1: "", score1: "", j2: "Ganador OF2", deck2: "", score2: "" },
+                { id: "CF2", j1: "Ganador OF3", deck1: "", score1: "", j2: "Ganador OF4", deck2: "", score2: "" },
+                { id: "CF3", j1: "Ganador OF5", deck1: "", score1: "", j2: "Ganador OF6", deck2: "", score2: "" },
+                { id: "CF4", j1: "Ganador OF7", deck1: "", score1: "", j2: "Ganador OF8", deck2: "", score2: "" }
+            ],
+            semis: [
+                { id: "SF1", j1: "Ganador CF1", deck1: "", score1: "", j2: "Ganador CF2", deck2: "", score2: "" },
+                { id: "SF2", j1: "Ganador CF3", deck1: "", score1: "", j2: "Ganador CF4", deck2: "", score2: "" }
+            ],
+            granFinal: [
+                { id: "FINAL", j1: "Efren", deck1: "Mono Black", score1: "2", j2: "Josan", deck2: "Elves", score2: "1" }
+            ]
+        };
+
+        function cambiarTemporada(url) {
+            if (url) window.location.href = url;
+        }
+
         function toggleMenu() {
             const menu = document.getElementById('menu-movil');
             menu.classList.toggle('hidden');
@@ -277,14 +371,18 @@
 
             document.querySelectorAll('.btn-tab').forEach(btn => {
                 btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-bold');
-                btn.classList.add('bg-slate-900', 'text-slate-300', 'font-semibold');
+                if (btn.id === 'tab-final16') {
+                    btn.classList.add('bg-slate-900', 'text-amber-400', 'font-bold');
+                } else {
+                    btn.classList.add('bg-slate-900', 'text-slate-300', 'font-semibold');
+                }
             });
+
             const activeTab = document.getElementById('tab-' + id);
-            activeTab.classList.remove('bg-slate-900', 'text-slate-300', 'font-semibold');
+            activeTab.classList.remove('bg-slate-900', 'text-slate-300', 'text-amber-400', 'font-semibold');
             activeTab.classList.add('bg-amber-500', 'text-slate-950', 'font-bold');
         }
 
-        // Diccionario de imágenes de mazos sincronizado con decks.html
         const IMAGENES_DECKS = {
             "Burn": "img/decks/burn.jpg",
             "Goblins": "img/decks/goblins.jpg",
@@ -292,7 +390,7 @@
             "Replenish": "img/decks/replenish.jpg",
             "The Rock": "img/decks/therock.jpg",
             "Terrageddon": "img/decks/terrageddon.jpg",
-            "MonoBlack": "img/decks/monoblack.jpg",
+            "Mono Black": "img/decks/monoblack.jpg",
             "Enchantress": "img/decks/enchantress.jpg",
             "Madness": "img/decks/madness.jpg",
             "RG Zoo": "img/decks/zoo.jpg",
@@ -311,18 +409,17 @@
             "Stasis": "img/decks/stasis.jpg",
             "BG Gamekeeper": "img/decks/gamekeeper.jpg",
             "BW Control": "img/decks/bwcontrol.jpg",
-            "Elves": "img/decks/elves.jpg"    
+            "Elves": "img/decks/elves.jpg",   
+            "Pit Rack": "img/decks/pitrack.jpg"
         };
 
         function obtenerImagenDeck(nombreDeck) {
-            if (IMAGENES_DECKS[nombreDeck]) {
-                return IMAGENES_DECKS[nombreDeck];
-            }
+            if (!nombreDeck) return 'https://placehold.co/80x80/1e293b/d4af37?text=MTG';
+            if (IMAGENES_DECKS[nombreDeck]) return IMAGENES_DECKS[nombreDeck];
             const nombreNormalizado = nombreDeck.toLowerCase().replace(/\s+/g, '');
             return `img/decks/${nombreNormalizado}.jpg`;
         }
 
-        // Función auxiliar para añadir el botón de cámara si existe la foto del mazo
         function adjuntarBotonCamaraSiExiste(contenedor, rutaFoto, nombreMazo, nombreJugador, jornada) {
             if (!nombreMazo || nombreMazo === '.*') return;
 
@@ -344,9 +441,9 @@
             imgTest.src = rutaFoto;
         }
 
-        // Base de datos de jugadores y procesamiento automático
         const numJornadas = 10;
         let datosJugadores = {};
+        let rankingOrdenado = [];
 
         function procesarDatosTorneos() {
             datosJugadores = {};
@@ -412,17 +509,36 @@
             const bodyGeneral = document.getElementById('body-general');
             bodyGeneral.innerHTML = '';
 
-            let arrayJugadores = Object.values(datosJugadores).sort((a, b) => b.puntosTotales - a.puntosTotales);
+            // Ordenación: 1º Puntos Totales, 2º Torneos Ganados (#1), 3º Jornadas Jugadas
+            rankingOrdenado = Object.values(datosJugadores).sort((a, b) => {
+                if (b.puntosTotales !== a.puntosTotales) return b.puntosTotales - a.puntosTotales;
+                if (b.torneosGanados.length !== a.torneosGanados.length) return b.torneosGanados.length - a.torneosGanados.length;
+                return b.jornadasJugadas - a.jornadasJugadas;
+            });
 
-            arrayJugadores.forEach((jugador, index) => {
+            rankingOrdenado.forEach((jugador, index) => {
+                const esTop16 = index < 16;
+                const esCorteExacto = index === 15; // Puesto #16
+
                 let tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-800/50 cursor-pointer transition";
+                tr.className = `hover:bg-slate-800/50 cursor-pointer transition ${esTop16 ? 'bg-amber-500/[0.02]' : 'opacity-85'} ${esCorteExacto ? 'border-b-2 border-amber-500/70' : ''}`;
                 tr.onclick = () => abrirModal(jugador.nombre);
 
-                let celdasHTML = `<td class="p-3 text-center font-bold text-amber-400">#${index + 1}</td>`;
+                // Badge Top 16 o Posición normal
+                let badgePos = esTop16
+                    ? `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-extrabold text-xs">#${index + 1}</span>`
+                    : `<span class="text-slate-400 font-bold">#${index + 1}</span>`;
+
+                // Corona si es el Campeón de la Liga
+                let coronaCampeon = (CONFIG_FINAL_TOP16.campeonLiga === jugador.nombre)
+                    ? `<span title="Campeón de Liga ${CONFIG_FINAL_TOP16.temporada}" class="ml-2 px-2 py-0.5 text-[10px] font-black uppercase rounded-full bg-gradient-to-r from-purple-500 to-amber-400 text-slate-950 shadow-sm"><i class="fa-solid fa-crown mr-1"></i>Campeón</span>`
+                    : '';
+
+                let celdasHTML = `<td class="p-3 text-center">${badgePos}</td>`;
                 celdasHTML += `<td class="p-3 font-bold flex items-center space-x-3 whitespace-nowrap">
-                    <img src="${jugador.imagen}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(jugador.nombre)}&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border border-amber-500/40 flex-shrink-0">
+                    <img src="${jugador.imagen}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(jugador.nombre)}&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border ${esTop16 ? 'border-amber-400/70' : 'border-slate-700'} flex-shrink-0">
                     <span>${jugador.nombre}</span>
+                    ${coronaCampeon}
                 </td>`;
 
                 for (let i = 0; i < numJornadas; i++) {
@@ -431,10 +547,134 @@
                     celdasHTML += `<td class="p-3 text-center">${contenidoCelda}</td>`;
                 }
 
-                celdasHTML += `<td class="p-3 text-center font-black text-amber-400 text-base">${jugador.puntosTotales}</td>`;
+                celdasHTML += `<td class="p-3 text-center font-black ${esTop16 ? 'text-amber-400' : 'text-slate-300'} text-base">${jugador.puntosTotales}</td>`;
                 tr.innerHTML = celdasHTML;
                 bodyGeneral.appendChild(tr);
+
+                // Línea separadora explícita justo debajo del #16
+                if (esCorteExacto && rankingOrdenado.length > 16) {
+                    let trCorte = document.createElement('tr');
+                    trCorte.className = "bg-amber-950/30 border-y border-amber-500/40";
+                    trCorte.innerHTML = `
+                        <td colspan="13" class="py-1.5 px-4 text-center text-[11px] font-bold uppercase tracking-widest text-amber-400">
+                            <i class="fa-solid fa-scissors mr-2"></i>Corte de Clasificación — Top 16 acceden al Torneo Final
+                        </td>
+                    `;
+                    bodyGeneral.appendChild(trCorte);
+                }
             });
+
+            generarBracketTop16();
+        }
+
+        function generarBracketTop16() {
+            const container = document.getElementById('bracket-container');
+            const badgeEstado = document.getElementById('badge-estado-final');
+            if (!container) return;
+
+            if (CONFIG_FINAL_TOP16.finalizada) {
+                badgeEstado.innerHTML = `<i class="fa-solid fa-check-circle mr-1.5 text-emerald-400"></i>Torneo Final Disputado`;
+                badgeEstado.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30";
+            }
+
+            // Rellenar octavos automáticamente con el Top 16 si no hay nombres fijados manualmente
+            const octavosData = CONFIG_FINAL_TOP16.octavos.map(match => {
+                const jug1Auto = rankingOrdenado[match.seed1 - 1];
+                const jug2Auto = rankingOrdenado[match.seed2 - 1];
+                return {
+                    ...match,
+                    j1: match.j1 || (jug1Auto ? jug1Auto.nombre : `Clasificado #${match.seed1}`),
+                    img1: jug1Auto ? jug1Auto.imagen : '',
+                    j2: match.j2 || (jug2Auto ? jug2Auto.nombre : `Clasificado #${match.seed2}`),
+                    img2: jug2Auto ? jug2Auto.imagen : ''
+                };
+            });
+
+            function crearTarjetaMatch(match, esFinal = false) {
+                const gano1 = match.score1 !== "" && match.score2 !== "" && parseInt(match.score1) > parseInt(match.score2);
+                const gano2 = match.score1 !== "" && match.score2 !== "" && parseInt(match.score2) > parseInt(match.score1);
+
+                const htmlDeck1 = match.deck1
+                    ? `<div class="flex items-center space-x-1.5 mt-1">
+                           <img src="${obtenerImagenDeck(match.deck1)}" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1e293b/d4af37?text=MTG';" class="w-4 h-4 rounded-full object-cover border border-amber-500/40 flex-shrink-0">
+                           <span class="text-[11px] text-slate-400 truncate">${match.deck1}</span>
+                       </div>`
+                    : '';
+
+                const htmlDeck2 = match.deck2
+                    ? `<div class="flex items-center space-x-1.5 mt-1">
+                           <img src="${obtenerImagenDeck(match.deck2)}" onerror="this.onerror=null; this.src='https://placehold.co/40x40/1e293b/d4af37?text=MTG';" class="w-4 h-4 rounded-full object-cover border border-amber-500/40 flex-shrink-0">
+                           <span class="text-[11px] text-slate-400 truncate">${match.deck2}</span>
+                       </div>`
+                    : '';
+
+                return `
+                    <div class="bg-slate-950/90 border ${esFinal ? 'border-amber-400 shadow-[0_0_20px_rgba(251,191,36,0.15)]' : 'border-slate-800'} rounded-xl overflow-hidden text-xs">
+                        <div class="px-3 py-1 bg-slate-900 border-b border-slate-800 flex justify-between items-center text-[10px] font-bold text-slate-400 uppercase">
+                            <span>${match.id}</span>
+                            ${esFinal ? '<span class="text-amber-400"><i class="fa-solid fa-trophy mr-1"></i>Campeón</span>' : ''}
+                        </div>
+                        <!-- Jugador 1 -->
+                        <div class="p-2.5 flex items-center justify-between border-b border-slate-800/70 ${gano1 ? 'bg-amber-500/10' : ''}">
+                            <div class="min-w-0 pr-2">
+                                <div class="flex items-center space-x-2">
+                                    ${match.seed1 ? `<span class="text-[10px] font-bold text-amber-400 w-5 flex-shrink-0">#${match.seed1}</span>` : ''}
+                                    <span class="font-bold truncate ${gano1 ? 'text-amber-300' : 'text-slate-200'}">${match.j1}</span>
+                                </div>
+                                <div class="${match.seed1 ? 'pl-7' : ''}">
+                                    ${htmlDeck1}
+                                </div>
+                            </div>
+                            <span class="ml-2 px-1.5 py-0.5 rounded bg-slate-900 font-black flex-shrink-0 ${gano1 ? 'text-amber-400' : 'text-slate-400'}">${match.score1 !== "" ? match.score1 : '-'}</span>
+                        </div>
+                        <!-- Jugador 2 -->
+                        <div class="p-2.5 flex items-center justify-between ${gano2 ? 'bg-amber-500/10' : ''}">
+                            <div class="min-w-0 pr-2">
+                                <div class="flex items-center space-x-2">
+                                    ${match.seed2 ? `<span class="text-[10px] font-bold text-amber-400 w-5 flex-shrink-0">#${match.seed2}</span>` : ''}
+                                    <span class="font-bold truncate ${gano2 ? 'text-amber-300' : 'text-slate-200'}">${match.j2}</span>
+                                </div>
+                                <div class="${match.seed2 ? 'pl-7' : ''}">
+                                    ${htmlDeck2}
+                                </div>
+                            </div>
+                            <span class="ml-2 px-1.5 py-0.5 rounded bg-slate-900 font-black flex-shrink-0 ${gano2 ? 'text-amber-400' : 'text-slate-400'}">${match.score2 !== "" ? match.score2 : '-'}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <!-- Columna 1: Octavos -->
+                <div class="flex flex-col justify-between space-y-3">
+                    <h4 class="text-center text-xs font-extrabold uppercase tracking-wider text-amber-400 pb-1 border-b border-slate-800">Octavos de Final</h4>
+                    ${octavosData.map(m => crearTarjetaMatch(m)).join('')}
+                </div>
+
+                <!-- Columna 2: Cuartos -->
+                <div class="flex flex-col justify-around space-y-6">
+                    <h4 class="text-center text-xs font-extrabold uppercase tracking-wider text-amber-400 pb-1 border-b border-slate-800">Cuartos de Final</h4>
+                    <div class="flex-grow flex flex-col justify-around space-y-4">
+                        ${CONFIG_FINAL_TOP16.cuartos.map(m => crearTarjetaMatch(m)).join('')}
+                    </div>
+                </div>
+
+                <!-- Columna 3: Semifinales -->
+                <div class="flex flex-col justify-around space-y-6">
+                    <h4 class="text-center text-xs font-extrabold uppercase tracking-wider text-amber-400 pb-1 border-b border-slate-800">Semifinales</h4>
+                    <div class="flex-grow flex flex-col justify-around space-y-4">
+                        ${CONFIG_FINAL_TOP16.semis.map(m => crearTarjetaMatch(m)).join('')}
+                    </div>
+                </div>
+
+                <!-- Columna 4: Gran Final -->
+                <div class="flex flex-col justify-around space-y-6">
+                    <h4 class="text-center text-xs font-extrabold uppercase tracking-wider text-amber-400 pb-1 border-b border-slate-800">Gran Final</h4>
+                    <div class="flex-grow flex flex-col justify-center">
+                        ${CONFIG_FINAL_TOP16.granFinal.map(m => crearTarjetaMatch(m, true)).join('')}
+                    </div>
+                </div>
+            `;
         }
 
         function abrirModal(nombreJugador) {
@@ -444,9 +684,20 @@
             document.getElementById('modal-nombre').textContent = jugador.nombre;
             document.getElementById('modal-foto').src = jugador.imagen;
 
-            // Renderizado elegante de torneos ganados (copas doradas)
             const trofeosContainer = document.getElementById('modal-trofeos');
             const victorias = jugador.torneosGanados.length;
+            const esCampeonFinal = CONFIG_FINAL_TOP16.campeonLiga === jugador.nombre;
+
+            let htmlTrofeos = '';
+
+            if (esCampeonFinal) {
+                htmlTrofeos += `
+                    <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-600/40 via-purple-500/25 to-amber-500/20 border border-purple-400 px-3 py-1 rounded-full shadow-[0_0_12px_rgba(168,85,247,0.35)]">
+                        <i class="fa-solid fa-crown text-purple-300"></i>
+                        <span class="text-xs font-black tracking-wide text-purple-100 uppercase">Campeón Liga ${CONFIG_FINAL_TOP16.temporada}</span>
+                    </div>
+                `;
+            }
 
             if (victorias > 0) {
                 const iconosCopas = victorias <= 5
@@ -456,7 +707,7 @@
                 const textoTorneo = victorias === 1 ? '1 Torneo Ganado' : `${victorias} Torneos Ganados`;
                 const detalleJornadas = jugador.torneosGanados.map(j => `J${j}`).join(', ');
 
-                trofeosContainer.innerHTML = `
+                htmlTrofeos += `
                     <div class="inline-flex items-center space-x-2.5 bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-transparent border border-amber-500/35 px-3 py-1 rounded-full shadow-inner">
                         <div class="flex items-center space-x-1 text-xs sm:text-sm">
                             ${iconosCopas}
@@ -467,6 +718,10 @@
                         </span>
                     </div>
                 `;
+            }
+
+            if (htmlTrofeos) {
+                trofeosContainer.innerHTML = htmlTrofeos;
                 trofeosContainer.classList.remove('hidden');
             } else {
                 trofeosContainer.innerHTML = '';
@@ -508,7 +763,6 @@
                 `;
             });
 
-            // Historial de Torneos en el Modal usando createElement para no perder referencias
             let historialContainer = document.getElementById('modal-historial');
             historialContainer.innerHTML = '';
             
@@ -544,7 +798,6 @@
             document.getElementById('modal-jugador').classList.add('hidden');
         }
 
-        // --- LÓGICA DE CÁMARAS Y FOTOS DE MAZOS POR JORNADA ---
         function limpiarNombreArchivo(texto) {
             return texto
                 .toLowerCase()
@@ -591,7 +844,6 @@
             document.getElementById('foto-mazo-img').src = '';
         }
 
-        // Cerrar modales con la tecla Escape
         document.addEventListener('keydown', function(event) {
             if (event.key === "Escape") {
                 const modalFoto = document.getElementById('modal-foto-mazo');
