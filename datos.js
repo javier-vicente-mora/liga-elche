@@ -19,6 +19,12 @@ const EQUIPOS = [
         nombre: "Murcia Team",
         logo: "img/equipos/murciaTeam.png",
         jugadores: ["Patricio Bernabeú", "Jose Carlos López"]
+    },
+        {
+        id: "equipo3",
+        nombre: "Prepo's Team",
+        logo: "img/equipos/prepoTeam.png",
+        jugadores: ["Antonio Meseguer", "Carlos Berna", "Borja Quiles"]
     }
 ];
 
