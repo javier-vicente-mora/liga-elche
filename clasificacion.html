@@ -13,6 +13,7 @@
 
     <title>Liga Premodern Elche - Clasificación</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="datos.js"></script>
     <link rel="icon" type="image/png" href="img/logo.png?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -36,6 +37,7 @@
                 <nav class="hidden md:flex space-x-1">
                     <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-house mr-2"></i>Inicio</a>
                     <a href="clasificacion.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-trophy mr-2"></i>Clasificación</a>
+                    <a href="clasificacion.html?tab=equipos" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-people-group mr-2"></i>Equipos</a>
                     <a href="fotos.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-images mr-2"></i>Fotos</a>
                     <a href="decks.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800"><i class="fa-solid fa-box-archive mr-2"></i>Decks</a>
                 </nav>
@@ -45,6 +47,7 @@
             <nav id="menu-movil" class="hidden md:hidden pb-4 pt-2 border-t border-slate-800 flex flex-col space-y-2">
                 <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 flex items-center"><i class="fa-solid fa-house mr-3 w-5"></i>Inicio</a>
                 <a href="clasificacion.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 flex items-center"><i class="fa-solid fa-trophy mr-3 w-5"></i>Clasificación</a>
+                <a href="clasificacion.html?tab=equipos" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 flex items-center"><i class="fa-solid fa-people-group mr-3 w-5"></i>Equipos</a>
                 <a href="fotos.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 flex items-center"><i class="fa-solid fa-images mr-3 w-5"></i>Fotos</a>
                 <a href="decks.html" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 flex items-center"><i class="fa-solid fa-box-archive mr-3 w-5"></i>Decks</a>
             </nav>
@@ -63,7 +66,7 @@
             <div class="flex items-center space-x-2">
                 <label for="selector-temporada" class="text-xs uppercase font-bold text-slate-400 tracking-wider">Temporada:</label>
                 <select id="selector-temporada" onchange="cambiarTemporada(this.value)" class="bg-slate-900 border border-amber-500/40 text-amber-300 text-sm font-bold rounded-lg px-3 py-2 focus:outline-none focus:border-amber-400 cursor-pointer shadow-md">
-                    <option value="clasificacion.html" selected>2027 (Actual)</option>
+                    <option value="clasificacion.html" selected>2027</option>
                     <!-- Cuando empiece 2028, guarda este archivo como clasificacion-2027.html y descomenta abajo: -->
                     <!-- <option value="clasificacion-2027.html">2027 (Finalizada)</option> -->
                 </select>
@@ -73,6 +76,7 @@
         <!-- PESTAÑAS DE NAVEGACIÓN -->
         <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4 items-center">
             <button onclick="verTabla('general')" id="tab-general" class="btn-tab px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-950 transition">General</button>
+            <button onclick="verTabla('equipos')" id="tab-equipos" class="btn-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800"><i class="fa-solid fa-people-group mr-1.5"></i>Equipos</button>
             <button onclick="verTabla('torneo1')" id="tab-torneo1" class="btn-tab px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800">J1</button>
             <button onclick="verTabla('torneo2')" id="tab-torneo2" class="btn-tab px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800">J2</button>
             <button onclick="verTabla('torneo3')" id="tab-torneo3" class="btn-tab px-3 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white transition border border-slate-800">J3</button>
@@ -124,6 +128,30 @@
                     <!-- Se genera dinámicamente con JS -->
                 </tbody>
             </table>
+        </div>
+
+        <!-- PESTAÑA EQUIPOS -->
+        <div id="tabla-equipos" class="tabla-content hidden">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-2xl mb-4">
+                <div class="bg-slate-950/60 p-4 border-b border-slate-800">
+                    <h3 class="text-amber-400 font-bold text-lg"><i class="fa-solid fa-ranking-star mr-2"></i>Clasificación de Equipos</h3>
+                    
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="bg-slate-950/90 text-amber-400 text-xs uppercase border-b border-slate-800">
+                                <th class="p-3 text-center">Pos</th>
+                                <th class="p-3">Equipo</th>
+                                <th class="p-3 text-center">Jugadores</th>
+                                <th class="p-3 text-right">Puntos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-equipos" class="divide-y divide-slate-800 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="tarjetas-equipos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
         <!-- PESTAÑA TORNEO FINAL TOP 16 (BRACKET) -->
@@ -327,12 +355,12 @@
         // =========================================================================
         const CONFIG_FINAL_TOP16 = {
             temporada: "2027",
-            finalizada: true,       // Cambiar a false antes de que se juegue el Torneo Final
-            campeonLiga: "Efren",   // Dejar "" antes de jugarse; al poner el nombre exacto recibe corona púrpura
+            finalizada: false,       // Cambiar a false antes de que se juegue el Torneo Final
+            campeonLiga: "",   // Dejar "" antes de jugarse; al poner el nombre exacto recibe corona púrpura
             
             // Resultados de los cruces (si se dejan vacíos, se rellenan automáticamente con el Top 16 actual)
             octavos: [
-                { id: "OF1", seed1: 1,  j1: "", deck1: "Goblins", score1: "2", seed2: 16, j2: "", deck2: "Burn", score2: "1" },
+                { id: "OF1", seed1: 1,  j1: "", deck1: "", score1: "", seed2: 16, j2: "", deck2: "", score2: "" },
                 { id: "OF2", seed1: 8,  j1: "", deck1: "", score1: "", seed2: 9,  j2: "", deck2: "", score2: "" },
                 { id: "OF3", seed1: 4,  j1: "", deck1: "", score1: "", seed2: 13, j2: "", deck2: "", score2: "" },
                 { id: "OF4", seed1: 5,  j1: "", deck1: "", score1: "", seed2: 12, j2: "", deck2: "", score2: "" },
@@ -352,7 +380,7 @@
                 { id: "SF2", j1: "Ganador CF3", deck1: "", score1: "", j2: "Ganador CF4", deck2: "", score2: "" }
             ],
             granFinal: [
-                { id: "FINAL", j1: "Efren", deck1: "Mono Black", score1: "2", j2: "Josan", deck2: "Elves", score2: "1" }
+                { id: "FINAL", j1: "Ganador SF1", deck1: "", score1: "", j2: "Ganador SF2", deck2: "", score2: "" }
             ]
         };
 
@@ -363,6 +391,10 @@
         function toggleMenu() {
             const menu = document.getElementById('menu-movil');
             menu.classList.toggle('hidden');
+        }
+
+        function fallbackLogoEquipo(equipo) {
+            return `this.onerror=function(){this.onerror=null;this.style.display='none';};this.src='img/equipos/${equipo.id}/logo.png';`;
         }
 
         function verTabla(id) {
@@ -535,9 +567,16 @@
                     : '';
 
                 let celdasHTML = `<td class="p-3 text-center">${badgePos}</td>`;
+                
+                const equipoInfo = typeof obtenerEquipoJugador === 'function' ? obtenerEquipoJugador(jugador.nombre) : null;
+                const badgeEquipo = equipoInfo 
+                    ? `<img src="${equipoInfo.logo}" alt="${equipoInfo.nombre}" title="${equipoInfo.nombre}" onerror="${fallbackLogoEquipo(equipoInfo)}" class="w-5 h-5 rounded-full object-cover border border-amber-500/40 flex-shrink-0 ml-1.5 opacity-80 hover:opacity-100 transition">`
+                    : '';
+
                 celdasHTML += `<td class="p-3 font-bold flex items-center space-x-3 whitespace-nowrap">
                     <img src="${jugador.imagen}" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(jugador.nombre)}&background=0f172a&color=f59e0b';" class="w-8 h-8 rounded-full object-cover border ${esTop16 ? 'border-amber-400/70' : 'border-slate-700'} flex-shrink-0">
                     <span>${jugador.nombre}</span>
+                    ${badgeEquipo}
                     ${coronaCampeon}
                 </td>`;
 
@@ -557,14 +596,89 @@
                     trCorte.className = "bg-amber-950/30 border-y border-amber-500/40";
                     trCorte.innerHTML = `
                         <td colspan="13" class="py-1.5 px-4 text-center text-[11px] font-bold uppercase tracking-widest text-amber-400">
-                            <i class="fa-solid fa-scissors mr-2"></i>Corte de Clasificación — Top 16 acceden al Torneo Final
+                            <i class="fa-solid mr-2"></i>Corte de Clasificación — Top 16 acceden al Torneo Final
                         </td>
                     `;
                     bodyGeneral.appendChild(trCorte);
                 }
             });
 
+            generarClasificacionEquipos();
             generarBracketTop16();
+        }
+
+        function generarClasificacionEquipos() {
+            const body = document.getElementById('body-equipos');
+            const tarjetas = document.getElementById('tarjetas-equipos');
+            if (!body || !tarjetas || typeof EQUIPOS === 'undefined') return;
+
+            body.innerHTML = '';
+            tarjetas.innerHTML = '';
+
+            const datosPorNombre = {};
+            Object.values(datosJugadores).forEach(d => {
+                datosPorNombre[normalizarNombreJugador(d.nombre)] = d;
+            });
+
+            const clasificacion = EQUIPOS.map(equipo => {
+                const jugadores = (equipo.jugadores || []).map(nombre => {
+                    const datos = datosPorNombre[normalizarNombreJugador(nombre)];
+                    return {
+                        nombre,
+                        puntos: datos ? datos.puntosTotales : 0,
+                        imagen: datos ? datos.imagen : ''
+                    };
+                });
+                return {
+                    ...equipo,
+                    jugadores,
+                    puntosTotales: jugadores.reduce((total, j) => total + j.puntos, 0)
+                };
+            }).sort((a, b) => b.puntosTotales - a.puntosTotales || a.nombre.localeCompare(b.nombre));
+
+            clasificacion.forEach((equipo, index) => {
+                const jugadoresHTML = equipo.jugadores.map(j => `
+                    <div class="flex items-center justify-between space-x-2 py-1.5 border-t border-slate-800/70 first:border-t-0">
+                        <div class="flex items-center space-x-2 min-w-0">
+                            <img src="${j.imagen}" alt="${j.nombre}" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(j.nombre)}&background=0f172a&color=f59e0b';" class="w-6 h-6 rounded-full object-cover border border-slate-700 flex-shrink-0">
+                            <span class="text-slate-300 text-xs truncate">${j.nombre}</span>
+                        </div>
+                        <span class="text-amber-300 text-xs font-bold flex-shrink-0">${j.puntos} pts</span>
+                    </div>
+                `).join('');
+
+                tarjetas.innerHTML += `
+                    <div class="bg-slate-900 border ${index === 0 ? 'border-amber-500/50 shadow-[0_0_20px_rgba(251,191,36,0.1)]' : 'border-slate-800'} rounded-xl overflow-hidden shadow-xl">
+                        <div class="bg-slate-950/60 p-4 flex items-center space-x-3 border-b border-slate-800">
+                            <span class="text-slate-500 font-black text-sm w-6">#${index + 1}</span>
+                            <img src="${equipo.logo}" alt="${equipo.nombre}" onerror="${fallbackLogoEquipo(equipo)}" class="w-12 h-12 rounded-full object-cover border border-amber-500/40 flex-shrink-0">
+                            <div class="min-w-0 flex-1">
+                                <h4 class="text-amber-400 font-bold text-lg truncate">${equipo.nombre}</h4>
+                                <p class="text-[11px] text-slate-500 uppercase tracking-wider">${equipo.jugadores.length} jugador(es)</p>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <span class="text-2xl font-black text-amber-300">${equipo.puntosTotales}</span>
+                                <span class="text-[10px] text-slate-500 block uppercase tracking-wider">Puntos</span>
+                            </div>
+                        </div>
+                        <div class="p-4">${jugadoresHTML}</div>
+                    </div>
+                `;
+
+                body.innerHTML += `
+                    <tr class="hover:bg-slate-800/50 transition">
+                        <td class="p-3 text-center font-bold ${index === 0 ? 'text-amber-400' : 'text-slate-400'}">#${index + 1}</td>
+                        <td class="p-3 font-bold text-slate-200 whitespace-nowrap">
+                            <div class="flex items-center space-x-2">
+                                <img src="${equipo.logo}" alt="${equipo.nombre}" onerror="${fallbackLogoEquipo(equipo)}" class="w-6 h-6 rounded-full object-cover border border-amber-500/40 flex-shrink-0">
+                                <span>${equipo.nombre}</span>
+                            </div>
+                        </td>
+                        <td class="p-3 text-center text-slate-400">${equipo.jugadores.length}</td>
+                        <td class="p-3 text-right font-black ${index === 0 ? 'text-amber-400' : 'text-slate-200'}">${equipo.puntosTotales}</td>
+                    </tr>
+                `;
+            });
         }
 
         function generarBracketTop16() {
@@ -688,7 +802,18 @@
             const victorias = jugador.torneosGanados.length;
             const esCampeonFinal = CONFIG_FINAL_TOP16.campeonLiga === jugador.nombre;
 
-            let htmlTrofeos = '';
+            const equipoJugador = typeof obtenerEquipoJugador === 'function' ? obtenerEquipoJugador(jugador.nombre) : null;
+            let htmlEquipo = '';
+            if (equipoJugador) {
+                htmlEquipo = `
+                    <div class="inline-flex items-center space-x-2 bg-slate-800/80 border border-amber-500/30 px-3 py-1 rounded-full shadow-sm">
+                        <img src="${equipoJugador.logo}" onerror="${fallbackLogoEquipo(equipoJugador)}" class="w-4 h-4 rounded-full object-cover">
+                        <span class="text-xs font-bold text-amber-300">${equipoJugador.nombre}</span>
+                    </div>
+                `;
+            }
+
+            let htmlTrofeos = htmlEquipo;
 
             if (esCampeonFinal) {
                 htmlTrofeos += `
@@ -815,14 +940,33 @@
                 const filas = tabla.querySelectorAll('tbody tr');
                 filas.forEach(fila => {
                     const nombreEl = fila.querySelector('.jugador-nombre span');
+                    const nombreContenedor = fila.querySelector('.jugador-nombre');
                     const deckContenedor = fila.querySelector('.jugador-deck div');
                     const deckNombreEl = fila.querySelector('.jugador-deck span');
 
-                    if (!nombreEl || !deckContenedor || !deckNombreEl) return;
+                    if (!nombreEl) return;
 
                     const nombreJugador = nombreEl.textContent.trim();
-                    const nombreMazo = deckNombreEl.textContent.trim();
 
+                    if (nombreContenedor && typeof obtenerEquipoJugador === 'function' && !nombreContenedor.querySelector('.badge-equipo-jornada')) {
+                        const eq = obtenerEquipoJugador(nombreJugador);
+                        if (eq) {
+                            const imgEquipo = document.createElement('img');
+                            imgEquipo.src = eq.logo;
+                            imgEquipo.alt = eq.nombre;
+                            imgEquipo.title = eq.nombre;
+                            imgEquipo.className = "badge-equipo-jornada w-4 h-4 rounded-full object-cover border border-amber-500/40 ml-1.5 opacity-80 hover:opacity-100 transition inline-block";
+                            imgEquipo.onerror = function() {
+                                this.onerror = function() { this.style.display = 'none'; };
+                                this.src = `img/equipos/${eq.id}/logo.png`;
+                            };
+                            nombreContenedor.appendChild(imgEquipo);
+                        }
+                    }
+
+                    if (!deckContenedor || !deckNombreEl) return;
+
+                    const nombreMazo = deckNombreEl.textContent.trim();
                     const archivoCustom = fila.getAttribute('data-foto');
                     const nombreArchivo = archivoCustom ? archivoCustom : `j${i}_${limpiarNombreArchivo(nombreJugador)}.png`;
                     const rutaFoto = `img/fotos_mazos/${nombreArchivo}`;
@@ -855,9 +999,14 @@
             }
         });
 
+
+        
         window.onload = function() {
             generarTablaGeneral();
             inicializarCamarasMazos();
+            if (new URLSearchParams(window.location.search).get('tab') === 'equipos') {
+                verTabla('equipos');
+            }
         };
     </script>
 </body>
