@@ -12,7 +12,7 @@ const EQUIPOS = [
         id: "equipo1",
         nombre: "Elche Team",
         logo: "img/equipos/elcheTeam.png",
-        jugadores: ["Javier Vicente \"Icy\"", "Josan Pérez", "Antonio Meseguer", "Carlos Berna","Joserra", "Borja Quiles"]
+        jugadores: ["Javier Vicente \"Icy\"", "Josan Pérez"]
     },
     {
         id: "equipo2",
@@ -48,6 +48,13 @@ const EQUIPOS = [
         logo: "img/equipos/guardamarTeam.png",
         jugadores: ["Efren", "Marcos Gonzalez"]
     }
+    ,
+        {
+            id: "equipo7",
+            nombre: "Prepo´s Team",
+            logo: "img/equipos/prepoTeam.png",
+            jugadores: ["Antonio Meseguer", "Carlos Berna","Joserra", "Borja Quiles"]
+        }
 ];
 
 function obtenerEquipoJugador(nombreJugador) {
