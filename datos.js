@@ -10,8 +10,8 @@ function normalizarNombreJugador(texto) {
 const EQUIPOS = [
     {
         id: "equipo1",
-        nombre: "Elche Team",
-        logo: "img/equipos/elcheTeam.png",
+        nombre: "The Illice Warriors",
+        logo: "img/equipos/the_illice_warriors.png",
         jugadores: ["Javier Vicente \"Icy\"", "Josan Pérez"]
     },
     {
@@ -54,6 +54,13 @@ const EQUIPOS = [
             nombre: "Prepo´s Team",
             logo: "img/equipos/prepoTeam.png",
             jugadores: ["Antonio Meseguer", "Carlos Berna","Joserra", "Borja Quiles"]
+        }
+     ,
+        {
+            id: "equipo8",
+            nombre: "Elche Team",
+            logo: "img/equipos/elcheTeam.png",
+            jugadores: [""]
         }
 ];
 
